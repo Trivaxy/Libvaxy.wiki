@@ -14,7 +14,7 @@ for (int x = 0; x < rippleTexture.Width; x++)
 {
 	for (int y = 0; y < rippleTexture.Height; y++)
 	{
-		byte darkenValue = (byte)(127 * Math.Sin(x * y)); // we find the sine of the x * y coordinate, and multiply it by 127.
+		byte darkenValue = (byte)(127 * Math.Sin(x * y / 50)); // we find the sine of the x * y coordinate, and multiply it by 127.
 			// this means that the texture in some regions can darken by up to half the max brightness allowed in textures
 		rippleTexture.SetColor(x, y, new Color(textureColor.R - darkenValue, textureColor.G - darkenValue, textureColor.B - darkenValue));
 	}
@@ -25,6 +25,6 @@ Done! The texture will take a while to generate as we need to account for 65536 
 
 Here is the result:
 
-![](https://i.ibb.co/JFnqj9z/Test-Texture.png)
+![](https://i.ibb.co/dBYSFCz/Test-Texture.png)
 
 There's other texture methods you can try. Experiment and see what you get.
