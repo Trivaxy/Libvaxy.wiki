@@ -1,6 +1,6 @@
 Welcome to the Libvaxy wiki!
 
-If you're reading this, I presume you are either interested in using Libvaxy or just want documentation. You've come to the right place.
+If you're reading this, I presume you are either interested in using Libvaxy or just want [**documentation**](https://trivaxy.github.io/libvaxy-doc). You've come to the right place.
 
 # Using Libvaxy
 Setting up Libvaxy as a dependency for your mod is very simple. Go to your mod's `build.txt` file, and add the following line to it:
