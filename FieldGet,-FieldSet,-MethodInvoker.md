@@ -63,6 +63,7 @@ ClassContainingYourMethods.SetRandomStaticField(null, something);
 ```
 
 If you want to access methods fast, use `MethodInvoker`. Suppose we want to call the methods `Player.ExtractinatorUse` and `Player.GetRequiredDD2CrystalsToUse`:
+
 ![](https://i.ibb.co/SVX9nw4/Capture.png)
 
 ![](https://i.ibb.co/Dzt9nhL/Capture.png)
@@ -81,6 +82,7 @@ As with `FieldGet` and `FieldSet`, methods annotated with `MethodInvoker` must b
 Just like before, `MethodInvoker` methods:
 - Can have any name you want, and their parameters can have any name you want
 - Can have any access modifier
+- Work with overloads, just give them parameters that match the targetted overload's parameter types
 - Will have code in them ignored
 
 Using our new methods now is straightforward:
