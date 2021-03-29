@@ -9,7 +9,7 @@ To demonstrate, suppose we want to access the field `Player._quickGrappleCooldow
 
 ![](https://i.ibb.co/0qT1Ggj/quick.png)
 
-Under normal circumstances, `Reflection.GetInstanceField` and `Reflection.SetInstanceField` will suffice. However, we're going to be accessing this field very frequently, so we want to make sure it happens extremely fast. This is where `FieldGet` and `FieldSet` come in:
+Under normal circumstances, `Reflection.GetInstanceField` and `Reflection.SetInstanceField` will work just fine. However, we're going to be accessing this field very frequently, so we want to make sure it happens extremely fast. This is where `FieldGet` and `FieldSet` come in:
 
 ```cs
 [FieldGet("_quickGrappleCooldown")]
