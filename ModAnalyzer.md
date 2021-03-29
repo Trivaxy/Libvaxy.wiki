@@ -28,7 +28,7 @@ foreach (ModWall wall in resources[typeof(ModWall)] as ModWall[])
     // do stuff with walls!
 ```
 
-This is the list of resource types Libvaxy allows:
+This is the list of resource types ModAnalyzer allows you to retrieve:
 | Resource Types    |
 |-------------------|
 | Texture2D         |
