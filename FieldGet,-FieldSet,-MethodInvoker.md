@@ -61,3 +61,35 @@ new Player().SetRandomStaticField(something); // player instance ignored
 ClassContainingYourMethods.GetRandomStaticField(null);
 ClassContainingYourMethods.SetRandomStaticField(null, something);
 ```
+
+If you want to access methods fast, use `MethodInvoker`. Suppose we want to call the methods `Player.ExtractinatorUse` and `Player.GetRequiredDD2CrystalsToUse`:
+![](https://i.ibb.co/SVX9nw4/Capture.png)
+
+![](https://i.ibb.co/Dzt9nhL/Capture.png)
+
+To do this, we need to create methods and annotate them with `MethodInvoker`, and pass the attribute the name of the method we want to invoke:
+```cs
+[MethodInvoker("ExtractinatorUse")]
+public static void ExtractinatorUse(this Player player, int extractType) { } // method body here ignored
+
+[MethodInvoker("GetRequiredDD2CrystalsToUse")]
+public static int GetRequiredDD2CrystalsToUse(this Player player, Item item) => 0; // value here ignored
+```
+
+As with `FieldGet` and `FieldSet`, methods annotated with `MethodInvoker` must be **static extension methods residing in a static class** targetting the type containing the method we want to invoke. In our case, again, it is `Player`, so the first parameter is `this Player player`. The rest of the parameters must match the types of the targetted method, as seen above. The return type of `MethodInvoker` methods must either be the same as the targetted method's return type, or a parent class to it.
+
+Just like before, `MethodInvoker` methods:
+- Can have any name you want, and their parameters can have any name you want
+- Can have any access modifier
+- Will have code in them ignored
+
+Using our new methods now is straightforward:
+```cs
+// make sure you import the namespace containing the class that has your MethodInvoker methods!
+Main.LocalPlayer.ExtractinatorUse(0);
+Main.LocalPlayer.GetRequiredDD2CrystalsToUse(Main.mouseItem);
+
+// the above can also be written this way:
+ClassContainingYourMethodInvokers.ExtractinatorUse(Main.LocalPlayer, 0);
+ClassContainingYourMethodInvokers.GetRequiredDD2CrystalsToUse(null, Main.mouseItem); // just like before, static methods ignore the associated instance
+```
