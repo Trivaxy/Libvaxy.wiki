@@ -14,7 +14,7 @@ ModAnalyzer analyzer = new ModAnalyzer(thorium); // create a ModAnalyzer wrapper
 ModProjectile[] thoriumProjectiles = analyzer.GetResource<ModProjectile>(); // get all thorium ModProjectiles
 ```
 
-Done! You used ModAnalyzer to grab all ModProjectiles from thorium. You can grab any tModLoader resource type using `GetResources<T>`, where `T` is a resource type.
+Done! You used ModAnalyzer to grab all ModProjectiles from thorium. You can grab any tModLoader resource type using `GetResource<T>`, where `T` is a resource type.
 
 If, for whatever reason, you need to grab every single resource a mod adds, ModAnalyzer provides a `GetAllResources` method which returns a `Dictionary` containing all the resources. The key is the type of the resource and the value is the `GetResource<T>` equivalent.
 
