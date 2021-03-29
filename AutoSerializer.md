@@ -1,6 +1,6 @@
 # AutoSerializer<T>
 
-`AutoSerializer<T>` is a useful type Libvaxy provides in order to make serializing objects into `TagCompound` and vice versa extremely easy and automatic. Using AutoSerializers, you almost never have to write saving code, and loading code is simplified. Not only that, but AutoSerializers are very fast at what they do.
+`AutoSerializer<T>` is a useful type Libvaxy provides in order to make serializing objects into `TagCompound` and vice versa extremely easy and automatic. Using AutoSerializers, you almost never have to write saving code, and loading code is simplified. Not only that, but AutoSerializers are very fast at what they do (much faster than reflection-based alternatives other modders may use).
 
 We'll use the following data as an example to AutoSerialize:
 
